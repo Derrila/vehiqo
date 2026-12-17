@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VEHIQO — Passeport Numérique Automobile</title>
-    <!-- Bootstrap 4/5 CDN -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Bootstrap local (offline) -->
+    <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
     <!-- CSS personnalisé Vehiqo -->
     <link rel="stylesheet" href="{{ asset('css/vehiqo.css') }}">
 </head>
@@ -69,6 +69,8 @@
     </div>
 </div>
 
+<!-- Bootstrap JS local -->
+<script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
 <!-- JavaScript Native Vehiqo -->
 <script src="{{ asset('js/vehiqo.js') }}"></script>
 </body>
