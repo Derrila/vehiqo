@@ -1,5 +1,32 @@
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
+## Vehiqo — partie Mohamed
+
+Cette partie fournit l’inscription et la connexion, les rôles admin/garage,
+la validation des garages, la suspension des comptes et la saisie immuable des
+interventions avec pièces, facture privée et signalement de kilométrage anormal.
+
+Après avoir configuré MySQL dans `.env`, lancez les migrations et les types de base :
+
+```sh
+php artisan migrate
+php artisan db:seed
+```
+
+Pour créer le premier administrateur, définissez `VEHIQO_ADMIN_EMAIL`,
+`VEHIQO_ADMIN_PASSWORD` (8 caractères minimum) et, facultativement,
+`VEHIQO_ADMIN_NAME` dans `.env`, puis lancez :
+
+```sh
+php artisan db:seed --class=AdminUserSeeder
+```
+
+Les garages s’inscrivent via `/register`. Un administrateur valide leur dossier
+sur `/admin/garages`; seuls les garages validés peuvent créer des interventions.
+L’intégration avec la partie véhicules attend la table `vehicles` avec `id` et
+`matricule`. Aucun endpoint de modification ou de suppression d’intervention
+n’est exposé : une correction est un nouvel enregistrement lié à l’original.
+
 <p align="center">
 <a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
