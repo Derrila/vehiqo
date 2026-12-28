@@ -1,0 +1,508 @@
+
+/* =====================================================
+   VEHIQO - CUSTOM DESIGN SYSTEM
+   Module : Maintenance & Passeport numérique
+   ===================================================== */
+
+/* ---------- VARIABLES GLOBALES ---------- */
+
+:root {
+    --vq-primary: #4D5A8F;
+    --vq-primary-dark: #39446F;
+    --vq-primary-light: #E8ECFA;
+
+    --vq-background: #F5F8FF;
+    --vq-white: #FFFFFF;
+
+    --vq-sidebar: #18181B;
+    --vq-sidebar-hover: #303039;
+
+    --vq-text: #272A35;
+    --vq-muted: #858A9B;
+
+    --vq-success: #198754;
+    --vq-success-bg: #E2F5E9;
+
+    --vq-danger: #DC3545;
+    --vq-danger-bg: #FCE8EA;
+
+    --vq-warning: #F0AD4E;
+    --vq-warning-bg: #FFF3DA;
+
+    --vq-info-bg: #E5F3FA;
+
+    --vq-radius: 16px;
+    --vq-shadow: 0 4px 20px rgba(35, 45, 85, 0.06);
+}
+
+/* ---------- RESET ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: var(--vq-background);
+    color: var(--vq-text);
+    font-size: 14px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ---------- SIDEBAR ---------- */
+
+.vq-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 255px;
+    height: 100vh;
+    background: var(--vq-sidebar);
+    color: #FFFFFF;
+    padding: 25px 16px;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.vq-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 12px 30px;
+}
+
+.vq-brand-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--vq-primary);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    font-weight: 800;
+    color: white;
+}
+
+.vq-brand-name {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.vq-brand-name span {
+    color: #929FCF;
+}
+
+.vq-nav-title {
+    color: #777783;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 15px 12px 10px;
+}
+
+.vq-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    margin-bottom: 5px;
+    border-radius: 10px;
+    color: #B5B5BF;
+    transition: all .2s ease;
+    font-size: 13px;
+}
+
+.vq-nav-link:hover {
+    color: #FFFFFF;
+    background: var(--vq-sidebar-hover);
+}
+
+.vq-nav-link.active {
+    background: var(--vq-primary);
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.vq-nav-link i {
+    font-size: 17px;
+    width: 20px;
+}
+
+/* ---------- MAIN CONTENT ---------- */
+
+.vq-main {
+    margin-left: 255px;
+    min-height: 100vh;
+    padding: 25px 30px;
+}
+
+.vq-topbar {
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.vq-page-title {
+    font-size: 25px;
+    font-weight: 750;
+    color: var(--vq-text);
+    margin: 0;
+}
+
+.vq-page-subtitle {
+    color: var(--vq-muted);
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+.vq-content {
+    background: var(--vq-white);
+    border-radius: 20px;
+    padding: 25px;
+    min-height: 75vh;
+    box-shadow: var(--vq-shadow);
+}
+
+/* ---------- CARDS ---------- */
+
+.vq-card {
+    background: #FFFFFF;
+    border: 1px solid #EEF0F7;
+    border-radius: var(--vq-radius);
+    padding: 22px;
+    box-shadow: var(--vq-shadow);
+    transition: transform .2s ease;
+}
+
+.vq-card:hover {
+    transform: translateY(-2px);
+}
+
+.vq-card-purple {
+    background: #EEEAFE;
+}
+
+.vq-card-blue {
+    background: #E8F2FF;
+}
+
+.vq-card-green {
+    background: #E5F6ED;
+}
+
+.vq-card-pink {
+    background: #FCEBF2;
+}
+
+.vq-card-yellow {
+    background: #FFF5DF;
+}
+
+.vq-card-title {
+    font-size: 13px;
+    color: #777D91;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.vq-card-value {
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--vq-primary-dark);
+}
+
+/* ---------- BUTTONS ---------- */
+
+.btn-vq {
+    background: var(--vq-primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.btn-vq:hover {
+    background: var(--vq-primary-dark);
+    color: white;
+}
+
+.btn-vq-outline {
+    background: transparent;
+    border: 1px solid var(--vq-primary);
+    color: var(--vq-primary);
+    border-radius: 10px;
+    padding: 9px 18px;
+}
+
+.btn-vq-outline:hover {
+    background: var(--vq-primary);
+    color: white;
+}
+
+/* ---------- FORMS ---------- */
+
+.vq-form-label {
+    font-weight: 600;
+    color: #464B5C;
+    margin-bottom: 8px;
+}
+
+.vq-form-control {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #E1E5EF;
+    border-radius: 10px;
+    background: #FAFBFE;
+    outline: none;
+    transition: .2s;
+}
+
+.vq-form-control:focus {
+    border-color: var(--vq-primary);
+    box-shadow: 0 0 0 3px rgba(77, 90, 143, .12);
+}
+
+/* ---------- TABLES ---------- */
+
+.vq-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.vq-table thead th {
+    background: #F4F6FC;
+    color: #6B7185;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    padding: 15px;
+    border-bottom: 1px solid #E8EAF1;
+}
+
+.vq-table tbody td {
+    padding: 15px;
+    border-bottom: 1px solid #F0F1F5;
+    vertical-align: middle;
+}
+
+.vq-table tbody tr:hover {
+    background: #FAFBFF;
+}
+
+/* ---------- STATUS BADGES ---------- */
+
+.vq-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.vq-badge-success {
+    background: var(--vq-success-bg);
+    color: var(--vq-success);
+}
+
+.vq-badge-danger {
+    background: var(--vq-danger-bg);
+    color: var(--vq-danger);
+}
+
+.vq-badge-warning {
+    background: var(--vq-warning-bg);
+    color: #986400;
+}
+
+.vq-badge-primary {
+    background: var(--vq-primary-light);
+    color: var(--vq-primary);
+}
+
+/* ---------- BADGE MATRICULE MAROCAIN ---------- */
+
+.vq-matricule {
+    display: inline-flex;
+    align-items: center;
+    min-width: 190px;
+    height: 48px;
+    background: #FFFFFF;
+    border: 2px solid #242424;
+    border-radius: 7px;
+    overflow: hidden;
+    color: #18181B;
+    font-family: Arial, sans-serif;
+    font-weight: 800;
+}
+
+.vq-matricule-number {
+    flex: 1;
+    text-align: center;
+    font-size: 19px;
+    letter-spacing: 2px;
+    padding: 0 10px;
+}
+
+.vq-matricule-region {
+    width: 43px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #E9EDF9;
+    border-left: 2px solid #242424;
+    font-size: 15px;
+}
+
+/* ---------- PUBLIC PASSPORT ---------- */
+
+.vq-passport {
+    background: #FFFFFF;
+    border: 1px solid #E9ECF4;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: var(--vq-shadow);
+}
+
+.vq-passport-header {
+    border-bottom: 1px solid #ECEEF5;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+}
+
+.vq-passport-logo {
+    color: var(--vq-primary);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+/* ---------- TRUST INDICATOR ---------- */
+
+.vq-trust {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    border-radius: 13px;
+}
+
+.vq-trust-success {
+    background: var(--vq-success-bg);
+    color: var(--vq-success);
+}
+
+.vq-trust-danger {
+    background: var(--vq-danger-bg);
+    color: var(--vq-danger);
+}
+
+.vq-trust-icon {
+    font-size: 25px;
+}
+
+/* ---------- INTERVENTION TIMELINE ---------- */
+
+.vq-timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.vq-timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 5px;
+    bottom: 5px;
+    width: 2px;
+    background: #DCE2F2;
+}
+
+.vq-timeline-item {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.vq-timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -27px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--vq-primary);
+    border: 3px solid #E8ECFA;
+}
+
+/* ---------- QR CODE ---------- */
+
+.vq-qr-container {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    padding: 15px;
+    border: 1px solid #E9ECF4;
+    border-radius: 14px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 991px) {
+    .vq-sidebar {
+        width: 75px;
+        padding: 20px 8px;
+    }
+
+    .vq-brand-name,
+    .vq-nav-title,
+    .vq-nav-link span {
+        display: none;
+    }
+
+    .vq-brand {
+        justify-content: center;
+        padding: 5px 0 30px;
+    }
+
+    .vq-nav-link {
+        justify-content: center;
+        padding: 13px 5px;
+    }
+
+    .vq-main {
+        margin-left: 75px;
+        padding: 18px;
+    }
+}
+
+@media (max-width: 576px) {
+    .vq-main {
+        padding: 12px;
+    }
+
+    .vq-content {
+        padding: 15px;
+    }
+
+    .vq-page-title {
+        font-size: 20px;
+    }
+
+    .vq-card {
+        padding: 15px;
+    }
+}

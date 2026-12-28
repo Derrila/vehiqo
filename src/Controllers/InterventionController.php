@@ -1,0 +1,9 @@
+<?php
+declare(strict_types=1);
+namespace VehiQo\Controllers;
+use PDO;
+use VehiQo\Models\Intervention;
+use VehiQo\Services\KilometrageService;
+use VehiQo\Exceptions\KmIncoherentException;
+/** Contrôleur MVC minimal protégé par validation serveur. */
+final class InterventionController {public function __construct(private PDO $db){} public function creer(array $input,int $garageId):int{$g=$this->db->prepare("SELECT statut FROM GARAGE WHERE id_garage=:id");$g->execute(['id'=>$garageId]);$garage=$g->fetch(PDO::FETCH_ASSOC);if(!$garage||mb_strtolower((string)$garage['statut'])!=='validé')throw new \DomainException('Garage non validé : intervention interdite.',403);foreach(['vehicule_id','type_intervention_id','kilometrage'] as $k)if(!isset($input[$k])||!filter_var($input[$k],FILTER_VALIDATE_INT))throw new \InvalidArgumentException("Champ invalide : {$k}");$this->db->beginTransaction();try{$repo=new Intervention($this->db);$id=$repo->creer(['vehicule_id'=>(int)$input['vehicule_id'],'garage_id'=>$garageId,'type_intervention_id'=>(int)$input['type_intervention_id'],'date_intervention'=>$input['date_intervention']??date('Y-m-d'),'description'=>trim(strip_tags((string)($input['description']??'')))]);foreach(($input['pieces']??[]) as $piece){$s=$this->db->prepare('INSERT INTO INTERVENTION_PIECE (id_intervention,id_piece,quantite,prix_unitaire) VALUES (:i,:p,:q,:prix)');$s->execute(['i'=>$id,'p'=>(int)$piece['id_piece'],'q'=>(int)$piece['quantite'],'prix'=>(float)$piece['prix_unitaire']]);}try{(new KilometrageService($this->db))->verifierEtEnregistrerKm((int)$input['vehicule_id'],$garageId,(int)$input['kilometrage'],$id);}catch(KmIncoherentException $e){$this->db->commit();throw $e;}$this->db->commit();return $id;}catch(\Throwable $e){if($this->db->inTransaction())$this->db->rollBack();throw $e;}}}
