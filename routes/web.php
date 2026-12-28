@@ -2,6 +2,5 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Page d'aperçu autonome : les données de démonstration sont dans la vue.
+Route::view('/', 'vehicles.preview')->name('home');
